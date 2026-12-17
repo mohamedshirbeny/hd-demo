@@ -598,3 +598,30 @@ h2{font-size:clamp(26px,3vw,48px)}
 html[dir="rtl"] h1{line-height:1.28}
 html[dir="rtl"] .hero h1{max-width:22ch}
 @media (max-width:900px){.hero .wrap{grid-template-columns:1fr}}
+
+/* ---------- v7: header CTA wrapper + facts row ---------- */
+/* the wrapper must stay transparent: only the primary button carries the dark fill */
+.nav-cta{background:transparent;border:0;border-radius:0;padding:0;box-shadow:none}
+.nav-cta > a.btn-primary{
+  background:var(--forest);color:#fff;border-radius:40px;
+  padding:10px 20px;line-height:1.2;display:inline-flex;align-items:center;
+  border:1px solid var(--forest)
+}
+.nav-cta > a.btn-primary:hover{background:#0a2f23;border-color:#0a2f23}
+.nav-cta > .lang{background:#fff}
+
+/* facts row: one baseline grid, equal optical weight, no single-line break */
+.facts{align-items:stretch}
+.fact{
+  display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;
+  gap:6px;padding:18px 20px
+}
+.fact b{
+  display:block;margin:0;line-height:1.15;white-space:nowrap;
+  font-size:clamp(1.02rem,1.42vw,1.36rem);letter-spacing:-.01em
+}
+.fact > span{display:block;margin:0;line-height:1.35;font-size:.84rem;color:var(--muted)}
+.fact b span{display:inline;font-size:inherit;line-height:inherit;color:inherit}
+@media (max-width:900px){
+  .fact b{white-space:normal;font-size:clamp(1rem,2.6vw,1.25rem)}
+}
