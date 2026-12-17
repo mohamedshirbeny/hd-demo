@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3D office — HD Company</title>
+<meta name="description" content="Four stations and the people who run them: reception, the training hall, the consulting office and the hiring desk. Walk up to a station to read about the service, and click a colleague to see their role.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0a1f33">
+<meta property="og:type" content="website">
+<meta property="og:title" content="3D office — HD Company">
+<meta property="og:description" content="Four stations and the people who run them: reception, the training hall, the consulting office and the hiring desk. Walk up to a station to read about the service, and click a colleague to see their role.">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Demo redesign - not the official site">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a1f33'/%3E%3Ctext x='32' y='43' font-family='Arial,Helvetica,sans-serif' font-size='26' font-weight='bold' fill='%23ffffff' text-anchor='middle'%3EHD%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body class="visit-body">
+
+<div class="visit-shell">
+  <canvas id="scene" aria-label="3D office"></canvas>
+</div>
+<div class="visit-top">
+  <a class="brand" href="index.html"><span class="brand-mark">HD</span><span>HD Company<small>Administrative consulting</small></span></a>
+  <span class="spacer"></span>
+  <button class="btn btn-ghost btn-sm" id="plan-btn" type="button">Floor plan</button>
+  <a class="btn btn-ghost btn-sm" href="index.html">Back to the site</a>
+</div>
+<div class="visit-hud" id="hud">
+  <div class="keys" id="keys"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> walk &middot; <kbd>Shift</kbd> run &middot; mouse look &middot; <kbd>Esc</kbd> exit</div>
+  <div class="controls">
+    <a class="btn btn-gold btn-sm" href="contact.html">Talk to us</a>
+  </div>
+</div>
+<div class="joy" id="joy" hidden><span class="knob"></span></div>
+
+<div class="overlay" id="intro">
+  <div class="panel-3d">
+    <p class="eyebrow">HD Company</p>
+    <h1>Walk through the HD office</h1>
+    <p>Four stations and the people who run them: reception, the training hall, the consulting office and the hiring desk. Walk up to a station to read about the service, and click a colleague to see their role.</p>
+    <ul><li>Arrow keys or <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> to walk, <kbd>Shift</kbd> to run</li><li>Mouse to look around, <kbd>Esc</kbd> to leave</li><li>On a phone: the stick to walk, drag the screen to look</li></ul>
+    <div class="row">
+      <button class="btn btn-gold" id="enter" type="button">Enter the office</button>
+      <a class="btn btn-ghost" style="color:#fff;border-color:rgba(255,255,255,.35)" href="index.html">Back to the site</a>
+    </div>
+  </div>
+</div>
+
+<div class="overlay" id="pause" hidden>
+  <div class="panel-3d" style="max-width:420px">
+    <h2>Paused</h2><p>Click continue to go back into the office.</p>
+    <div class="row"><button class="btn btn-gold" id="resume" type="button">Continue</button></div>
+  </div>
+</div>
+
+<div class="station-card" id="station-card" hidden aria-live="polite">
+  <button class="close" type="button" aria-label="Close">&times;</button>
+  <h3></h3>
+  <p class="body"></p>
+  <div class="row"><a class="btn btn-gold btn-sm cta" href="contact.html">Talk to us</a></div>
+</div>
+
+<div class="station-card" id="person-card" hidden aria-live="polite">
+  <button class="close" type="button" aria-label="Close">&times;</button>
+  <h3></h3>
+  <p class="person-note muted"></p>
+  <p class="body"></p>
+  <div class="row"><a class="btn btn-gold btn-sm cta" href="contact.html">Talk to us</a></div>
+</div>
+<div class="greet" id="greet" hidden aria-live="polite"></div>
+<div id="crosshair" hidden></div>
+
+<div class="plan" id="plan" hidden>
+  <div class="panel-3d" style="width:min(680px,96vw)">
+    <h2>Floor plan</h2>
+    <p>Pick a room to jump to it.</p>
+    <svg viewBox="0 0 600 400" role="img" aria-label="Floor plan">
+      <rect x="20" y="20" width="210" height="150" rx="10" fill="#12293f" stroke="#3d5a75"/>
+      <text x="125" y="100" fill="#cfe0ee" font-size="17" text-anchor="middle">Reception</text>
+      <rect x="240" y="20" width="340" height="150" rx="10" fill="#12293f" stroke="#3d5a75"/>
+      <text x="410" y="100" fill="#cfe0ee" font-size="17" text-anchor="middle">Training hall</text>
+      <rect x="20" y="180" width="250" height="180" rx="10" fill="#12293f" stroke="#3d5a75"/>
+      <text x="145" y="275" fill="#cfe0ee" font-size="17" text-anchor="middle">Consulting office</text>
+      <rect x="280" y="180" width="300" height="180" rx="10" fill="#12293f" stroke="#3d5a75"/>
+      <text x="430" y="275" fill="#cfe0ee" font-size="17" text-anchor="middle">Hiring &amp; HR</text>
+      <text x="300" y="378" fill="#8fa6ba" font-size="13" text-anchor="middle">Entrance</text>
+    </svg>
+    <div class="row"><button class="btn btn-ghost btn-sm" data-teleport="0">Reception</button><button class="btn btn-ghost btn-sm" data-teleport="1">Training hall</button><button class="btn btn-ghost btn-sm" data-teleport="2">Consulting office</button><button class="btn btn-ghost btn-sm" data-teleport="3">Hiring &amp; HR</button><button class="btn btn-ghost btn-sm" id="plan-close" type="button">Close</button></div>
+  </div>
+</div>
+
+<div class="visit-fallback" id="fallback" hidden>
+  <div class="panel-3d">
+    <h2>Your browser can't show the 3D office</h2>
+    <p>WebGL is turned off or not supported here. The four stations are listed below, and the rest of the site works normally.</p>
+    <ul><li><strong>Reception</strong> — HD Company, Villa 98, Abd El Monem Reyad St, El Motamiez, 6 October City. More than 13 years in administrative consulting, training, human resources and hiring.</li><li><strong>Training &amp; development</strong> — Complete training for employees, theoretical and practical, with certified trainers, to raise performance and productivity.</li><li><strong>Administrative consulting</strong> — Solutions and counselling for small, medium and large firms: strategic plans, work methods and organisational structure.</li><li><strong>Hiring &amp; human resources</strong> — Attracting the best talent that matches your needs and budget, from job analysis to the right hire, plus the HR operations behind it.</li></ul>
+    <div class="row">
+      <a class="btn btn-gold" href="contact.html">Talk to us</a>
+      <a class="btn btn-ghost" style="color:#fff;border-color:rgba(255,255,255,.35)" href="index.html">Back to the site</a>
+    </div>
+  </div>
+</div>
+
+<noscript><div class="visit-fallback"><div class="panel-3d"><h2>The 3D walkthrough needs JavaScript. The four stations are listed below.</h2><ul><li><strong>Reception</strong> — HD Company, Villa 98, Abd El Monem Reyad St, El Motamiez, 6 October City. More than 13 years in administrative consulting, training, human resources and hiring.</li><li><strong>Training &amp; development</strong> — Complete training for employees, theoretical and practical, with certified trainers, to raise performance and productivity.</li><li><strong>Administrative consulting</strong> — Solutions and counselling for small, medium and large firms: strategic plans, work methods and organisational structure.</li><li><strong>Hiring &amp; human resources</strong> — Attracting the best talent that matches your needs and budget, from job analysis to the right hire, plus the HR operations behind it.</li></ul></div></div></noscript>
+
+<script src="assets/site.js" defer></script>
+<script>window.VISIT_I18N={"stations": [{"name": "Reception", "role": "Receptionist", "title": "Reception", "body": "HD Company, Villa 98, Abd El Monem Reyad St, El Motamiez, 6 October City. More than 13 years in administrative consulting, training, human resources and hiring.", "cta": "Talk to us", "href": "contact.html"}, {"name": "Training hall", "role": "Trainer", "title": "Training &amp; development", "body": "Complete training for employees, theoretical and practical, with certified trainers, to raise performance and productivity.", "cta": "Talk to us", "href": "contact.html"}, {"name": "Consulting office", "role": "Consultant", "title": "Administrative consulting", "body": "Solutions and counselling for small, medium and large firms: strategic plans, work methods and organisational structure.", "cta": "Talk to us", "href": "contact.html"}, {"name": "Hiring &amp; HR", "role": "Recruiter", "title": "Hiring &amp; human resources", "body": "Attracting the best talent that matches your needs and budget, from job analysis to the right hire, plus the HR operations behind it.", "cta": "Talk to us", "href": "contact.html"}], "ui": {"talk": "Talk to us", "personNote": "Role only: the current site's team page does not publish names.", "greet": "Welcome to HD — more than 13 years of experience in administrative consulting.", "greetLabel": "Reception"}};window.__visitReady=false;</script>
+<script>(function(){var s=document.createElement("script");if(location.protocol==="file:"){s.src="assets/js/visit.bundle.js";}else{s.type="module";s.src="assets/js/visit.js";}document.body.appendChild(s);})();</script>
+<script>setTimeout(function(){if(!window.__visitReady){var f=document.getElementById("fallback");if(f){f.hidden=false;}var i=document.getElementById("intro");if(i){i.hidden=true;}}},4000);</script>
+</body>
+</html>
