@@ -34,4 +34,4 @@ python3 build/build.py          # writes site/
 ```
 
 ## Licences
-See `CREDITS.md`. Company text belongs to HD Company; the people in the walkthrough are Pexels stock photographs (Pexels License), the type is Manrope + Noto Sans Arabic (SIL OFL); three.js is MIT.
+See `CREDITS.md`. Company text belongs to HD Company; the 3D office is a 360° photo tour built on ambientCG HDRIs (CC0), the type is Manrope + Noto Sans Arabic (SIL OFL); three.js is MIT.

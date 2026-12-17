@@ -11,15 +11,13 @@ Arabic copy were corrected; nothing about clients, numbers or credentials was in
 ## Code and libraries
 | Asset | Version | Licence | Source |
 |---|---|---|---|
-| three.js (`assets/three.module.min.js`) | r160 | MIT | https://github.com/mrdoob/three.js |
-| GLTFLoader, BufferGeometryUtils (`assets/jsm/`) | r160 | MIT | https://github.com/mrdoob/three.js/tree/dev/examples/jsm |
-| meshopt_decoder.module.js (`assets/jsm/libs/`) | as shipped with three r160 | MIT | https://github.com/zeux/meshoptimizer |
+| three.js r160 (bundled inside `assets/js/visit.bundle.js`) | r160 | MIT | https://github.com/mrdoob/three.js |
 | Site CSS / JS / 3D scene code | — | written for this demo | — |
 | Inline SVG icons, favicon, `og.png` | — | written for this demo | — |
 
 Fonts: system font stack only (no web fonts downloaded).
 
-## Photographs
+## Site photographs
 `assets/img/*.webp` — six photographs, all **CC0 1.0 / public domain**, found through the Openverse API
 (filtered to `cc0,pdm`), resized to 960–1024 px wide and converted to WebP for this build. They are generic
 stock photographs used as decoration; they are **not** photographs of HD Company staff, premises or clients,
@@ -37,34 +35,37 @@ and no caption implies they are.
 StockSnap.io photographs are published under CC0 (https://stocksnap.io/license); RawPixel public-domain
 images are CC0. CC0 requires no attribution — the credits above are given for transparency.
 
+## 360° panoramas (photo tour)
+`assets/pano/*.webp` — three equirectangular photographs, resized to 4096 × 2048 and compressed to WebP
+(1.8 MB in total), and also inlined into `assets/js/visit.bundle.js` as data URIs so the tour works when the
+folder is opened straight from disk (Chrome will not use image files as WebGL textures over `file://`).
+The hiring room reuses the reception photograph, opened on its glass-walled corner, so only three image files
+exist.
+
+They are **stock interiors of other buildings**, not HD Company premises, staff or clients, and the caption on
+every panorama says so ("360° stock photo · ambientCG (CC0)").
+
+| File | ambientCG HDRI | Used for | Source |
+|---|---|---|---|
+| `p_reception.webp` | Indoor Environment HDRI 013 | reception lounge, and the hiring room on its glass corner | https://ambientcg.com/a/IndoorEnvironmentHDRI013 |
+| `p_training.webp` | Indoor Environment HDRI 017 | training hall | https://ambientcg.com/a/IndoorEnvironmentHDRI017 |
+| `p_consulting.webp` | Indoor Environment HDRI 003 | consulting office | https://ambientcg.com/a/IndoorEnvironmentHDRI003 |
+
+All three are **CC0 1.0** (https://ambientcg.com/license): commercial use, modification and redistribution are
+allowed and attribution is not required. The credits above are given for transparency. Modifications: tonemapped
+source JPEG resized from 8192 × 4096 to 4096 × 2048, slight contrast and sharpening, converted to WebP. In the
+training panorama the projection screen carried a conference logo; that screen area was painted out to plain
+white and the frame left intact. No other element of the photographs was altered.
+
 ## Speech
 The characters speak with the browser's built-in speech synthesis (Web Speech API). No audio file, voice
 recording or third-party service is used, and nothing is sent anywhere. If the browser has no speech
 synthesis or no matching voice, the same words appear on screen as a caption and the walkthrough keeps working.
 
 ## People in the walkthrough
-`assets/people/*.webp` - four photographs of people standing full length, from **Pexels** under the
-[Pexels License](https://www.pexels.com/license/): free to use, including commercially; modification allowed;
-attribution not required (credited here anyway). Each photo was cut out from its background with `rembg`
-(U-2-Net), trimmed, resized to 640 px tall, graded warm and slightly softened to sit in the flat 3D scene, then
-saved as a transparent WebP (13-22 KB each). In the walkthrough each one stands on the floor behind or beside
-its desk at human scale (1.68 m), with a soft contact shadow and a slow idle sway.
-
-They are stock models, **not** HD Company staff, and the walkthrough says so in each person's card and labels
-them by role only (Receptionist, Trainer, Consultant, Recruiter) - no invented names, and no claim that these
-people work for or endorse the company.
-
-| File | Pexels photo | Source |
-|---|---|---|
-| `p_rec.webp` | Businesswoman Wearing a Suit | https://www.pexels.com/photo/businesswoman-wearing-a-suit-26728093/ |
-| `p_trainer.webp` | Confident Man in White Shirt Standing on White Background | https://www.pexels.com/photo/confident-man-in-white-shirt-standing-on-white-background-33971227/ |
-| `p_consult.webp` | Walking Man in Black Suit | https://www.pexels.com/photo/walking-man-in-black-suit-15227412/ |
-| `p_hire.webp` | Professional Woman in Black Suit on Studio Background | https://www.pexels.com/photo/professional-woman-in-black-suit-on-studio-background-37039701/ |
-
-No 3D character rig is used. The earlier rigged low-poly models were dropped (see below), and the free
-realistic rigs we could check either carry an unclear commercial licence or still read as game characters.
-The cut-out photographs keep a real human face and stay replaceable: swapping a WebP swaps the person.
-
+The walkthrough no longer ships figures of people. The photographic 360° tour replaced the modelled
+room, so the Pexels cut-outs (`assets/people/*.webp`) and the earlier low-poly rigs were removed from
+the build; the files are gone and nothing on the site refers to them.
 ## Dropped: rigged 3D characters
 An earlier build used four rigged low-poly characters from Quaternius ("Animated Men/Women", CC0). They were
 removed from the walkthrough because the client rejected the cartoon look. The licence below is kept for the record.
