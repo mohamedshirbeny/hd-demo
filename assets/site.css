@@ -772,3 +772,43 @@ body.mode-map .pano-ui{display:none}
   .pano-foot{padding-bottom:calc(14px + env(safe-area-inset-bottom));gap:6px}
   .pano-row{gap:9px}
 }
+
+/* ---------- v10: walking, room edges, door wipe, touch arrows ---------- */
+.pano-vignette{
+  position:fixed;inset:0;z-index:13;pointer-events:none;
+  background:
+    radial-gradient(118% 86% at 50% 46%, rgba(0,0,0,0) 50%, rgba(5,14,10,.40) 84%, rgba(5,14,10,.72) 100%),
+    linear-gradient(rgba(5,14,10,.26), rgba(5,14,10,0) 16%, rgba(5,14,10,0) 76%, rgba(5,14,10,.34));
+  box-shadow:inset 0 0 120px 22px rgba(3,10,7,.45)
+}
+.door-wipe{position:fixed;inset:0;z-index:29;pointer-events:none;overflow:hidden}
+.door-panel{
+  position:absolute;inset:0;transform:translateX(-104%);will-change:transform;
+  background:
+    linear-gradient(90deg,rgba(0,0,0,.30),rgba(0,0,0,0) 14%,rgba(0,0,0,0) 86%,rgba(0,0,0,.34)),
+    repeating-linear-gradient(90deg,#6d4b30 0 3px,#785335 3px 7px,#64432b 7px 12px,#714d31 12px 15px),
+    #6d4b30;
+  box-shadow:inset 0 0 0 12px #3b2717,inset 0 0 0 15px #553a25,inset 0 0 90px rgba(0,0,0,.35)
+}
+.door-panel::before{
+  content:"";position:absolute;inset:16% 14%;border:2px solid rgba(0,0,0,.3);border-radius:5px;
+  box-shadow:inset 0 0 0 7px rgba(255,255,255,.045),inset 0 0 40px rgba(0,0,0,.18)
+}
+.door-panel::after{
+  content:"";position:absolute;right:6.5%;top:50%;width:24px;height:24px;margin-top:-12px;border-radius:50%;
+  background:radial-gradient(circle at 34% 28%,#f0dca4,#bd9448 58%,#7d5f22);
+  box-shadow:0 2px 8px rgba(0,0,0,.55),inset 0 -1px 2px rgba(0,0,0,.35)
+}
+.walk-pad{position:fixed;right:12px;top:calc(50% - 50px);z-index:17;display:none;
+  grid-template-columns:repeat(3,44px);grid-template-rows:repeat(2,44px);gap:6px;pointer-events:none}
+.walk-pad.on{display:grid}
+.walk-pad button{pointer-events:auto;width:44px;height:44px;border:0;border-radius:12px;
+  background:rgba(9,26,19,.6);color:#f4f8f5;font-size:15px;line-height:1;cursor:pointer;
+  -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);box-shadow:0 6px 18px rgba(0,0,0,.3)}
+.walk-pad button:active{background:rgba(9,26,19,.86)}
+.walk-pad .up{grid-column:2;grid-row:1}
+.walk-pad .left{grid-column:1;grid-row:2}
+.walk-pad .down{grid-column:2;grid-row:2}
+.walk-pad .right{grid-column:3;grid-row:2}
+html[dir="rtl"] .walk-pad{right:auto;left:12px}
+body.mode-map .walk-pad{display:none}
