@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>المكتب 3D — HD Company</title>
+<meta name="description" content="أربع محطات والناس اللي شغالة فيها: الاستقبال، قاعة التدريب، مكتب الاستشارات، وقسم التوظيف. اقرب من أي محطة تقرا عن الخدمة، واضغط على أي حد تشوف دوره.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0a1f33">
+<meta property="og:type" content="website">
+<meta property="og:title" content="المكتب 3D — HD Company">
+<meta property="og:description" content="أربع محطات والناس اللي شغالة فيها: الاستقبال، قاعة التدريب، مكتب الاستشارات، وقسم التوظيف. اقرب من أي محطة تقرا عن الخدمة، واضغط على أي حد تشوف دوره.">
+<meta property="og:locale" content="ar_AR">
+<meta property="og:image" content="https://mohamedshirbeny.github.io/hd-demo/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Demo redesign - not the official site">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a1f33'/%3E%3Ctext x='32' y='43' font-family='Arial,Helvetica,sans-serif' font-size='26' font-weight='bold' fill='%23ffffff' text-anchor='middle'%3EHD%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body class="visit-body">
+
+<div class="visit-shell">
+  <canvas id="scene" aria-label="المكتب 3D"></canvas>
+</div>
+<div class="pano-fade" id="pano-fade" aria-hidden="true"></div>
+
+<div class="visit-top">
+  <a class="brand" href="index.html"><span class="brand-mark">HD</span><span>HD Company<small>الاستشارات الإدارية</small></span></a>
+  <button class="btn btn-ghost btn-sm map-btn" id="map-btn" type="button">← الخريطة</button>
+  <span class="spacer"></span>
+  <button class="btn btn-ghost btn-sm" id="sound-btn" type="button" aria-pressed="true">الصوت شغال</button>
+  <a class="btn btn-ghost btn-sm" href="index.html">رجوع للموقع</a>
+</div>
+
+<div class="pano-ui" id="pano-ui" hidden>
+  <div class="pano-hotspots" id="hotspots"></div>
+  <div class="pano-foot">
+    <h2 class="pano-name" id="pano-name"></h2>
+    <p class="pano-say" id="pano-say"></p>
+    <p class="pano-credit">صورة بانورامية ستوك · ambientCG (CC0)</p>
+    <div class="pano-row">
+      <span class="pano-drag">اسحب تبص حوالين</span>
+      <a class="btn btn-primary btn-sm" href="contact.html">كلّمنا</a>
+    </div>
+  </div>
+</div>
+
+<div class="visit-fallback" id="fallback" hidden>
+  <div class="panel-3d">
+    <h2>المتصفح مش قادر يعرض المكتب 3D</h2>
+    <p>WebGL متوقف أو مش مدعوم هنا. المحطات الأربعة مكتوبة تحت، وباقي الموقع شغال عادي.</p>
+    <ul><li><strong>الاستقبال</strong> — HD Company، فيلا 98، شارع عبد المنعم رياض، المتميز، 6 أكتوبر. خبرة تفوق 13 عاماً في الاستشارات الإدارية والتدريب والموارد البشرية والتوظيف.</li><li><strong>التدريب والتطوير</strong> — برنامج تدريبي شامل للموظف، نظري وعملي، بالتعاون مع مدربين معتمدين، لرفع الأداء والإنتاجية.</li><li><strong>الاستشارات الإدارية</strong> — حلول واستشارات للشركات الصغيرة والمتوسطة والكبيرة: خطط استراتيجية، أساليب عمل، وهيكل تنظيمي.</li><li><strong>التوظيف والموارد البشرية</strong> — استقطاب أفضل المواهب بما يناسب احتياجاتك وميزانيتك، من التحليل الوظيفي حتى التعيين، بالإضافة لعمليات الموارد البشرية.</li></ul>
+    <div class="row">
+      <a class="btn btn-gold" href="contact.html">كلّمنا</a>
+      <a class="btn btn-ghost" style="color:#fff;border-color:rgba(255,255,255,.35)" href="index.html">رجوع للموقع</a>
+    </div>
+  </div>
+</div>
+
+<noscript><div class="visit-fallback"><div class="panel-3d"><h2>الجولة 3D محتاجة JavaScript. المحطات الأربعة مكتوبة تحت.</h2><ul><li><strong>الاستقبال</strong> — HD Company، فيلا 98، شارع عبد المنعم رياض، المتميز، 6 أكتوبر. خبرة تفوق 13 عاماً في الاستشارات الإدارية والتدريب والموارد البشرية والتوظيف.</li><li><strong>التدريب والتطوير</strong> — برنامج تدريبي شامل للموظف، نظري وعملي، بالتعاون مع مدربين معتمدين، لرفع الأداء والإنتاجية.</li><li><strong>الاستشارات الإدارية</strong> — حلول واستشارات للشركات الصغيرة والمتوسطة والكبيرة: خطط استراتيجية، أساليب عمل، وهيكل تنظيمي.</li><li><strong>التوظيف والموارد البشرية</strong> — استقطاب أفضل المواهب بما يناسب احتياجاتك وميزانيتك، من التحليل الوظيفي حتى التعيين، بالإضافة لعمليات الموارد البشرية.</li></ul></div></div></noscript>
+
+<div class="map-ui" id="map-ui" hidden>
+  <p class="map-demo">نموذج تجريبي · ليس الموقع الرسمي</p>
+  <div class="map-nav">
+    <a class="map-nav-back" href="index.html"><span aria-hidden="true">&larr;</span> رجوع</a>
+    <span class="map-nav-cur">الخريطة</span>
+  </div>
+  <div class="map-labels" id="map-labels"></div>
+  <div class="map-foot">
+    <p class="map-hint">اختار مبنى تمشي جواه</p>
+    <a class="btn btn-primary map-cta" href="contact.html">كلّمنا</a>
+  </div>
+</div>
+
+<nav class="tabbar" aria-label="أقسام الموقع"><a href="index.html"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11.6 12 5.2l8 6.4V19a1.4 1.4 0 0 1-1.4 1.4h-4.2v-5.6h-4.8v5.6H5.4A1.4 1.4 0 0 1 4 19z"/></svg><span>الرئيسية</span></a><a href="services.html"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3.4 8 4.3v8.6l-8 4.3-8-4.3V7.7z"/><path d="m4.2 7.8 7.8 4.2 7.8-4.2"/><path d="M12 12v8.4"/></svg><span>خدماتنا</span></a><a href="service-training-development.html"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3.2 8.6 12 4.2l8.8 4.4-8.8 4.4z"/><path d="M7.4 10.7v4.9c0 1.6 2 2.8 4.6 2.8s4.6-1.2 4.6-2.8v-4.9"/></svg><span>التدريب</span></a><a href="contact.html"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.2" y="5.6" width="17.6" height="12.8" rx="2.4"/><path d="m3.8 7.2 8.2 5.6 8.2-5.6"/></svg><span>اتصل بنا</span></a></nav>
+<noscript><style>[data-reveal]{opacity:1 !important;transform:none !important}</style></noscript>
+<script src="../assets/site.js" defer></script>
+<script>window.VISIT_I18N={"stations": [{"name": "الاستقبال", "role": "موظف استقبال", "say": "أهلاً بيك في HD. ده الاستقبال. الشركة شغالة من أكتر من 13 سنة في الاستشارات الإدارية والتدريب والتطوير والموارد البشرية والتوظيف. قاعة التدريب على يمينك، ومكتب الاستشارات على طول قدامك.", "tasks": ["الزوار والاستفسارات والمواعيد بتبدأ من هنا", "خبرة تفوق 13 عاماً في الاستشارات والتدريب والموارد البشرية والتوظيف", "فيلا 98، شارع عبد المنعم رياض، المتميز، 6 أكتوبر"], "title": "الاستقبال", "body": "HD Company، فيلا 98، شارع عبد المنعم رياض، المتميز، 6 أكتوبر. خبرة تفوق 13 عاماً في الاستشارات الإدارية والتدريب والموارد البشرية والتوظيف.", "cta": "كلّمنا", "href": "contact.html"}, {"name": "قاعة التدريب", "role": "مدرّب", "say": "دي قاعة التدريب. هنا بندّي الموظفين تدريب نظري وعملي مع مدربين معتمدين، عشان نرفع كفاءتهم ونخلّيهم متعلقين بشغلهم ونرفع إنتاجية الشركة كلها. كل برنامج بيتبني لكل واحد لوحده مش للمجموعة.", "tasks": ["تدريب نظري وعملي للموظفين", "بالتعاون مع مدربين معتمدين", "الهدف: رفع الكفاءة والانتماء الوظيفي وإنتاجية الشركة"], "title": "التدريب والتطوير", "body": "برنامج تدريبي شامل للموظف، نظري وعملي، بالتعاون مع مدربين معتمدين، لرفع الأداء والإنتاجية.", "cta": "كلّمنا", "href": "contact.html"}, {"name": "مكتب الاستشارات", "role": "مستشار", "say": "ده مكتب الاستشارات. بنحدد المشاكل الهيكلية في الشركة ونحللها، وبعدها بنكتب خطط عمل وخطط استراتيجية وهيكل تنظيمي، ووصف وظيفي لكل وظيفة. قسم التوظيف على الناحية التانية.", "tasks": ["تحديد المشاكل الهيكلية وتحليلها", "خطط استراتيجية وأساليب عمل وهيكل تنظيمي", "وصف وظيفي لكل وظيفة وخطط عمل قابلة للتنفيذ"], "title": "الاستشارات الإدارية", "body": "حلول واستشارات للشركات الصغيرة والمتوسطة والكبيرة: خطط استراتيجية، أساليب عمل، وهيكل تنظيمي.", "cta": "كلّمنا", "href": "contact.html"}, {"name": "التوظيف والموارد البشرية", "role": "مسؤول توظيف", "say": "ده قسم التوظيف والموارد البشرية. بنبدأ بالتحليل الوظيفي ووصف وظيفي لكل دور، وبعدين بنجيب ونعيّن اللي يناسب احتياجاتك وميزانيتك. وبنعمل كمان التعاقد والحوافز والخصومات وكشف المرتبات، وبننصحك إزاي تجذب أفضل المرشحين.", "tasks": ["التحليل الوظيفي ووصف وظيفي لكل دور", "استقطاب وتعيين من يناسب احتياجاتك وميزانيتك", "التعاقد والحوافز والخصومات وكشف المرتبات"], "title": "التوظيف والموارد البشرية", "body": "استقطاب أفضل المواهب بما يناسب احتياجاتك وميزانيتك، من التحليل الوظيفي حتى التعيين، بالإضافة لعمليات الموارد البشرية.", "cta": "كلّمنا", "href": "contact.html"}], "ui": {"talk": "كلّمنا", "personNote": "الصورة موديل ستوك، مش موظف في HD. الدور بس: صفحة فريق العمل على الموقع الحالي مش منشورة فيها أسماء.", "soundOn": "الصوت شغال", "soundOff": "الصوت مقفول", "map": "الخريطة", "panoBase": "../assets/pano/"}};window.__visitReady=false;</script>
+<script src="../assets/js/visit.bundle.js"></script>
+<script>setTimeout(function(){if(!window.__visitReady){var f=document.getElementById("fallback");if(f){f.hidden=false;}}},9000);</script>
+</body>
+</html>
