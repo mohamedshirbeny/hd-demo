@@ -75,6 +75,19 @@ function boot() {
   const START_VIEW = [0.31, -1.32, -1.26, 2.20];
   const START_PITCH = [-0.06, -0.02, -0.05, -0.16];
 
+  /* viewpoints inside each room. A 360 photo has one camera position, so a step
+     turns to the next viewpoint and pushes the camera a little: it reads as
+     walking through the room without pretending to be a second photograph. */
+  const WALK = [
+    [ { yaw: 0.31, pitch: -0.06 }, { yaw: 1.23, pitch: -0.05 }, { yaw: -0.50, pitch: -0.04 }, { yaw: -1.57, pitch: -0.02 } ],
+    [ { yaw: -1.32, pitch: -0.02 }, { yaw: 0.82, pitch: -0.02 }, { yaw: -2.20, pitch: -0.02 }, { yaw: 0.00, pitch: 0.00 } ],
+    [ { yaw: -1.26, pitch: -0.05 }, { yaw: 0.31, pitch: -0.05 }, { yaw: -2.95, pitch: -0.06 }, { yaw: 1.88, pitch: -0.03 } ],
+    [ { yaw: 2.20, pitch: -0.16 }, { yaw: 2.95, pitch: -0.12 }, { yaw: 1.76, pitch: -0.14 } ]
+  ];
+  const STEP_MS = 760;
+  const walk = { i: 0, anim: false, crossing: false, t: 0, y0: 0, y1: 0, p0: 0, p1: 0, dir: 1 };
+  const baseFov = () => (narrow() ? 88 : 74);
+
   const panoScene = new THREE.Scene();
   const narrow = () => (window.innerWidth / window.innerHeight) < 1;
   const panoCam = new THREE.PerspectiveCamera(narrow() ? 88 : 74, window.innerWidth / window.innerHeight, 0.1, 140);
@@ -120,7 +133,17 @@ function boot() {
     const apply = (tex) => {
       if (tex) { sphere.material.map = tex; sphere.material.needsUpdate = true; }
       view.room = i;
-      if (!o.keepView) { view.yaw = o.yaw || (START_VIEW[i] || 0); view.pitch = o.pitch || (START_PITCH[i] || 0); }
+      const vp = (typeof o.vp === 'number') ? (WALK[i] || [])[o.vp] : null;
+      if (vp) { view.yaw = vp.yaw; view.pitch = vp.pitch; }
+      else if (!o.keepView) { view.yaw = o.yaw || (START_VIEW[i] || 0); view.pitch = o.pitch || (START_PITCH[i] || 0); }
+      walk.i = (typeof o.vp === 'number') ? o.vp : 0;
+      walk.anim = false;
+      walk.crossing = false;
+      preloadRoom(i + 1);
+      preloadRoom(i - 1);
+      panoCam.position.set(0, 0, 0);
+      panoCam.fov = baseFov();
+      panoCam.updateProjectionMatrix();
       if (fadeEl) { fadeEl.classList.remove('on'); }
     };
     if (o.instant) { texFor(i, apply); } else { setTimeout(() => { texFor(i, apply); }, 190); }
@@ -138,7 +161,7 @@ function boot() {
       b.className = 'pano-hot';
       const name = (ST[h.to] && ST[h.to].name) || '';
       b.innerHTML = '<i aria-hidden="true">&#8594;</i><span>' + name + '</span>';
-      b.addEventListener('click', () => openRoom(h.to));
+      b.addEventListener('click', () => { if (mode === 'room' && !walk.anim && !walk.crossing) { crossRoom(h.to, 0); } });
       hotspotsEl.appendChild(b);
       hotEls.push({ el: b, yaw: h.yaw, pitch: h.pitch });
     });
@@ -182,13 +205,47 @@ function boot() {
   canvas.addEventListener('pointercancel', endDrag);
   canvas.addEventListener('touchmove', (e) => { if (dragId !== null) { e.preventDefault(); } }, { passive: false });
 
+  /* ---------- walking: step to the next viewpoint, turn, cross a threshold ---------- */
+  function stepTo(i, dir) {
+    const list = WALK[view.room] || [];
+    const vp = list[i];
+    if (!vp) { return; }
+    walk.i = i; walk.anim = true; walk.t = 0; walk.dir = dir;
+    walk.y0 = view.yaw; walk.p0 = view.pitch;
+    let dy = vp.yaw - view.yaw;
+    while (dy > Math.PI) { dy -= Math.PI * 2; }
+    while (dy < -Math.PI) { dy += Math.PI * 2; }
+    walk.y1 = view.yaw + dy; walk.p1 = vp.pitch;
+  }
+  function turnBy(delta) {
+    if (mode !== 'room' || walk.anim || walk.crossing) { return; }
+    walk.anim = true; walk.t = 0; walk.dir = 0;
+    walk.y0 = view.yaw; walk.p0 = view.pitch;
+    walk.y1 = view.yaw + delta; walk.p1 = view.pitch;
+  }
+  function stepForward() {
+    if (mode !== 'room' || walk.anim || walk.crossing) { return; }
+    const list = WALK[view.room] || [];
+    if (walk.i < list.length - 1) { stepTo(walk.i + 1, 1); return; }
+    if (view.room < PANOS.length - 1) { crossRoom(view.room + 1, 0); }
+  }
+  function stepBack() {
+    if (mode !== 'room' || walk.anim || walk.crossing) { return; }
+    if (walk.i > 0) { stepTo(walk.i - 1, -1); return; }
+    if (view.room > 0) { const prev = view.room - 1; crossRoom(prev, (WALK[prev] || []).length - 1); }
+  }
+  function crossRoom(room, vp) {
+    walk.anim = false; walk.crossing = true;
+    doorWipe(() => { openRoom(room, { vp: vp, instant: true }); });
+  }
+
   addEventListener('keydown', (e) => {
     if (mode !== 'room') { return; }
     const k = e.code;
-    if (k === 'ArrowLeft') { view.yaw += 0.07; }
-    else if (k === 'ArrowRight') { view.yaw -= 0.07; }
-    else if (k === 'ArrowUp') { view.pitch = Math.min(PITCH_MAX, view.pitch + 0.05); }
-    else if (k === 'ArrowDown') { view.pitch = Math.max(-PITCH_MAX, view.pitch - 0.05); }
+    if (k === 'ArrowLeft' || k === 'KeyA') { turnBy(0.4); }
+    else if (k === 'ArrowRight' || k === 'KeyD') { turnBy(-0.4); }
+    else if (k === 'ArrowUp' || k === 'KeyW') { stepForward(); }
+    else if (k === 'ArrowDown' || k === 'KeyS') { stepBack(); }
     else if (k === 'Escape') { showMap(); }
     else { return; }
     e.preventDefault();
@@ -490,7 +547,7 @@ function boot() {
     const ray = new THREE.Raycaster();
     ray.setFromCamera(ndc, mapCam);
     const hit = ray.intersectObjects(pavMeshes, false)[0];
-    if (hit && hit.object.userData.station != null) { openRoom(hit.object.userData.station); return true; }
+    if (hit && hit.object.userData.station != null) { const st = hit.object.userData.station; crossRoom(st, 0); return true; }
     return false;
   }
 
@@ -500,6 +557,59 @@ function boot() {
 
   const mapBtnEl = document.getElementById('map-btn');
   if (mapBtnEl) { mapBtnEl.addEventListener('click', showMap); }
+
+  /* ---------- room edges: a vignette so a room reads as enclosed ---------- */
+  const vignEl = document.createElement('div');
+  vignEl.className = 'pano-vignette';
+  vignEl.setAttribute('aria-hidden', 'true');
+  document.body.appendChild(vignEl);
+
+  /* ---------- a door closes and opens when you cross into the next room ---------- */
+  const doorEl = document.createElement('div');
+  doorEl.className = 'door-wipe';
+  doorEl.setAttribute('aria-hidden', 'true');
+  const doorPanelEl = document.createElement('div');
+  doorPanelEl.className = 'door-panel';
+  doorEl.appendChild(doorPanelEl);
+  document.body.appendChild(doorEl);
+  let doorTimers = [];
+  /* the door itself sweeps across the view: you see wood, a frame and a handle,
+     never a black frame, and the room swaps while it fills the screen */
+  function doorWipe(fn) {
+    doorTimers.forEach(clearTimeout);
+    doorTimers = [];
+    const p = doorPanelEl;
+    p.style.transition = 'none';
+    p.style.transform = 'translateX(-104%)';
+    requestAnimationFrame(() => {
+      p.style.transition = 'transform .27s cubic-bezier(.42,0,.25,1)';
+      p.style.transform = 'translateX(0%)';
+    });
+    doorTimers.push(setTimeout(() => {
+      fn();
+      p.style.transform = 'translateX(104%)';
+      doorTimers.push(setTimeout(() => {
+        p.style.transition = 'none';
+        p.style.transform = 'translateX(-104%)';
+      }, 330));
+    }, 300));
+  }
+
+  /* ---------- touch: arrows for phones ---------- */
+  const padEl = document.createElement('div');
+  padEl.className = 'walk-pad';
+  [['up', '&#8593;', () => stepForward(), 'walk forward'],
+   ['left', '&#8592;', () => turnBy(0.4), 'turn left'],
+   ['down', '&#8595;', () => stepBack(), 'walk back'],
+   ['right', '&#8594;', () => turnBy(-0.4), 'turn right']].forEach((row) => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = row[0]; b.innerHTML = row[1];
+    b.setAttribute('aria-label', row[3]);
+    b.addEventListener('click', row[2]);
+    padEl.appendChild(b);
+  });
+  document.body.appendChild(padEl);
+  if ((matchMedia('(pointer:coarse)').matches || 'ontouchstart' in window) && window.innerWidth < 900) { padEl.classList.add('on'); }
 
   /* ---------- resize ---------- */
   addEventListener('resize', () => {
@@ -524,6 +634,27 @@ function boot() {
       placeLabels();
       renderer.render(mapScene, mapCam);
     } else {
+      if (walk.anim) {
+        walk.t += dt / (STEP_MS / 1000);
+        const t = Math.min(1, walk.t);
+        const e = t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+        view.yaw = walk.y0 + (walk.y1 - walk.y0) * e;
+        view.pitch = walk.p0 + (walk.p1 - walk.p0) * e;
+        const push = (walk.dir === 0) ? 0 : Math.sin(Math.PI * t) * walk.dir;
+        panoCam.position.set(-Math.sin(view.yaw) * push * 3.2, 0.12 * Math.abs(push), -Math.cos(view.yaw) * push * 3.2);
+        panoCam.fov = baseFov() * (1 - 0.08 * Math.abs(push));
+        panoCam.updateProjectionMatrix();
+        if (t >= 1) {
+          walk.anim = false;
+          panoCam.position.set(0, 0, 0);
+          panoCam.fov = baseFov();
+          panoCam.updateProjectionMatrix();
+        }
+      } else if (panoCam.position.lengthSq() > 0.0001 || Math.abs(panoCam.fov - baseFov()) > 0.01) {
+        panoCam.position.set(0, 0, 0);
+        panoCam.fov = baseFov();
+        panoCam.updateProjectionMatrix();
+      }
       panoCam.rotation.y = view.yaw;
       panoCam.rotation.x = view.pitch;
       placeHotspots();
@@ -533,14 +664,16 @@ function boot() {
         const fps = fpsFrames / fpsTime;
         fpsFrames = 0; fpsTime = 0;
         const maxQ = Math.min(window.devicePixelRatio || 1, 1.6);
-        if (fps < 45 && quality > 0.8) {
-          quality = Math.max(0.8, quality - 0.2);
-          renderer.setPixelRatio(quality);
+        const applyQuality = (q) => {
+          quality = q;
+          renderer.setPixelRatio(q);
           renderer.setSize(window.innerWidth, window.innerHeight, false);
+          renderer.render(panoScene, panoCam);
+        };
+        if (fps < 32 && quality > 0.85) {
+          applyQuality(Math.max(0.8, quality - 0.2));
         } else if (fps > 57 && quality < maxQ) {
-          quality = Math.min(maxQ, quality + 0.1);
-          renderer.setPixelRatio(quality);
-          renderer.setSize(window.innerWidth, window.innerHeight, false);
+          applyQuality(Math.min(maxQ, quality + 0.1));
         }
       }
     }
@@ -562,6 +695,7 @@ function boot() {
   }
 
   /* ---------- boot state ---------- */
+  window.__walkState = () => ({ room: view.room, vp: walk.i, yaw: +view.yaw.toFixed(3), pitch: +view.pitch.toFixed(3), anim: walk.anim, fov: +panoCam.fov.toFixed(2), mode: mode });
   window.__visitReady = true;
   const wantRoom = params.get('room');
   const startOnMap = params.get('map') === '1'
